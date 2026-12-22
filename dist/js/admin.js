@@ -70,7 +70,11 @@
   const certificateStatus = document.querySelector("#certificate-status");
 
   const REPOSITORY = "syedtarif-1/syedtarif-1.github.io";
-  const PORTFOLIO_PATHS = ["public/data/portfolio.json", "data/portfolio.json"];
+  const PORTFOLIO_PATHS = [
+    "public/data/portfolio.json",
+    "data/portfolio.json",
+    "dist/data/portfolio.json"
+  ];
   const TOKEN_STORAGE_KEY = "portfolio-github-token";
   const USER_STORAGE_KEY = "portfolio-github-user";
 
