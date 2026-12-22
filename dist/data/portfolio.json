@@ -175,17 +175,6 @@
     ],
     "certificates": [
       {
-        "image": "assets/images/certificates/react-design-patterns.png",
-        "pdf": "assets/certificates/react-design-patterns.pdf",
-        "issuer": "Simplilearn SkillUp",
-        "name": "Free React Design Patterns Course Online 2026",
-        "description": "React design patterns and reusable frontend architecture",
-        "cost": "Not specified",
-        "passingYear": "2026",
-        "issuedOn": "November 4, 2026",
-        "validUntil": "No expiry mentioned"
-      },
-      {
         "image": "assets/images/certificates/mern-stack.png",
         "pdf": "assets/certificates/mern-stack.pdf",
         "issuer": "Simplilearn SkillUp",
