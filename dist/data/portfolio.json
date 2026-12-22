@@ -175,17 +175,6 @@
     ],
     "certificates": [
       {
-        "image": "assets/images/certificates/full-stack-development-101.png",
-        "pdf": "assets/certificates/full-stack-development-101.pdf",
-        "issuer": "Simplilearn SkillUp",
-        "name": "Full-Stack Development 101",
-        "description": "Foundations of full-stack web development",
-        "cost": "Not specified",
-        "passingYear": "2026",
-        "issuedOn": "November 4, 2026",
-        "validUntil": "No expiry mentioned"
-      },
-      {
         "image": "assets/images/certificates/software-testing.png",
         "pdf": "assets/certificates/software-testing.pdf",
         "issuer": "Simplilearn SkillUp",
