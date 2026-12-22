@@ -175,17 +175,6 @@
     ],
     "certificates": [
       {
-        "image": "assets/images/certificates/flutter-course.png",
-        "pdf": "assets/certificates/flutter-course.pdf",
-        "issuer": "Simplilearn SkillUp",
-        "name": "Introduction to Flutter Course",
-        "description": "Flutter application development fundamentals",
-        "cost": "Not specified",
-        "passingYear": "2026",
-        "issuedOn": "November 4, 2026",
-        "validUntil": "No expiry mentioned"
-      },
-      {
         "image": "assets/images/certificates/full-stack-development-101.png",
         "pdf": "assets/certificates/full-stack-development-101.pdf",
         "issuer": "Simplilearn SkillUp",
