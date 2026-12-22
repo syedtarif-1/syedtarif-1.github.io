@@ -175,17 +175,6 @@
     ],
     "certificates": [
       {
-        "image": "assets/images/certificates/software-testing.png",
-        "pdf": "assets/certificates/software-testing.pdf",
-        "issuer": "Simplilearn SkillUp",
-        "name": "Introduction to Software Testing",
-        "description": "Software testing concepts and practices",
-        "cost": "Not specified",
-        "passingYear": "2026",
-        "issuedOn": "November 4, 2026",
-        "validUntil": "No expiry mentioned"
-      },
-      {
         "image": "assets/images/certificates/react-design-patterns.png",
         "pdf": "assets/certificates/react-design-patterns.pdf",
         "issuer": "Simplilearn SkillUp",
