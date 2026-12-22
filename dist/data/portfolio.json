@@ -173,18 +173,6 @@
         ]
       }
     ],
-    "certificates": [
-      {
-        "image": "assets/images/certificates/mern-stack.png",
-        "pdf": "assets/certificates/mern-stack.pdf",
-        "issuer": "Simplilearn SkillUp",
-        "name": "Introduction to MERN Stack",
-        "description": "MongoDB, Express, React, and Node.js fundamentals",
-        "cost": "Not specified",
-        "passingYear": "2026",
-        "issuedOn": "November 4, 2026",
-        "validUntil": "No expiry mentioned"
-      }
-    ]
+    "certificates": []
   }
 }
