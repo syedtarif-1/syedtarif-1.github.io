@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <link rel="canonical" href="https://syedtarif-1.github.io/admin/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Portfolio Admin</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    />
+    <link rel="stylesheet" crossorigin href="/assets/admin-BQnpNoj6.css">
+    <link rel="stylesheet" crossorigin href="/assets/style-CN5yXaIk.css">
+  </head>
+  <body class="admin-body">
+    <header class="admin-topbar">
+      <div>
+        <p class="eyebrow">Portfolio Admin</p>
+        <h1 id="admin-header-title">Manage portfolio content.</h1>
+      </div>
+      <div class="admin-header-actions">
+        <a class="btn btn-outline" href="/#projects">
+          <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
+          View Portfolio
+        </a>
+        <button class="btn btn-outline danger" id="admin-logout-btn" type="button" style="display: none;">
+          <i class="bi bi-box-arrow-right" aria-hidden="true"></i>
+          Logout
+        </button>
+        <button class="btn btn-outline theme-toggle" type="button" aria-label="Switch to light mode">
+          <i class="bi bi-sun-fill" aria-hidden="true"></i>
+        </button>
+      </div>
+    </header>
+
+    <section class="admin-auth-container" id="admin-auth-screen" aria-label="Admin Login">
+      <div class="admin-auth-card">
+        <div class="admin-auth-badge">
+          <i class="bi bi-shield-lock-fill" aria-hidden="true"></i>
+        </div>
+        <p class="eyebrow">Protected Area</p>
+        <h2>Admin Authentication</h2>
+        <p class="admin-auth-subtext">
+          Sign in with your GitHub username and a fine-grained token that can update this portfolio repository.
+        </p>
+
+        <form class="admin-auth-form" id="admin-auth-form">
+          <div class="admin-field">
+            <label for="admin-auth-username">GitHub username</label>
+            <input id="admin-auth-username" required autocomplete="username" placeholder="your-github-username" />
+          </div>
+          <div class="admin-field">
+            <label for="admin-auth-token">Fine-grained personal access token</label>
+            <input type="password" id="admin-auth-token" required autocomplete="off" placeholder="github_pat_..." />
+            <small class="admin-auth-subtext">Create a token for this repository with Contents: Read and write access. It is kept only in this browser tab and is never committed. <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Create token</a></small>
+          </div>
+
+          <button class="btn btn-primary btn-block" type="submit" id="admin-auth-submit">
+            <i class="bi bi-unlock-fill" aria-hidden="true"></i>
+            Connect GitHub
+          </button>
+
+          <p class="admin-auth-error" id="admin-auth-error" aria-live="polite"></p>
+        </form>
+
+        <div class="admin-auth-footer">
+          <a class="btn btn-small btn-outline" href="/">
+            <i class="bi bi-arrow-left" aria-hidden="true"></i>
+            Back to Website
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <main class="admin-shell" id="admin-shell" hidden>
+      <aside class="admin-sidebar" aria-label="Admin sections">
+        <div class="admin-sidebar-heading">
+          <span class="admin-sidebar-kicker">Workspace</span>
+          <strong>Portfolio controls</strong>
+        </div>
+        <nav class="admin-nav" id="admin-nav">
+          <button class="admin-nav-button is-active" type="button" data-section="overview"><i class="bi bi-grid-1x2-fill" aria-hidden="true"></i><span>Overview</span></button>
+          <button class="admin-nav-button" type="button" data-section="projects"><i class="bi bi-kanban-fill" aria-hidden="true"></i><span>Projects</span></button>
+          <button class="admin-nav-button" type="button" data-section="profile"><i class="bi bi-person-badge-fill" aria-hidden="true"></i><span>Profile</span></button>
+          <button class="admin-nav-button" type="button" data-section="education"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i><span>Education</span></button>
+          <button class="admin-nav-button" type="button" data-section="skills"><i class="bi bi-stars" aria-hidden="true"></i><span>Skills</span></button>
+          <button class="admin-nav-button" type="button" data-section="certificates"><i class="bi bi-award-fill" aria-hidden="true"></i><span>Certificates</span></button>
+          <button class="admin-nav-button" type="button" data-section="security"><i class="bi bi-shield-lock-fill" aria-hidden="true"></i><span>GitHub access</span></button>
+        </nav>
+        <div class="admin-sidebar-footer">
+          <span class="admin-status-dot"></span>
+          <span id="admin-connection-status">Not connected</span>
+        </div>
+      </aside>
+
+      <div class="admin-workspace">
+        <section class="admin-overview" data-admin-section="overview" aria-label="Admin overview">
+          <div class="admin-overview-copy">
+            <span class="admin-sidebar-kicker">Today’s workspace</span>
+            <h2>Keep your portfolio current.</h2>
+            <p>Manage projects, credentials and profile content from one focused control center.</p>
+          </div>
+          <div class="admin-overview-actions">
+            <button class="btn btn-primary" type="button" data-open-section="projects"><i class="bi bi-plus-lg" aria-hidden="true"></i> Add project</button>
+            <a class="btn btn-outline" href="/#resume"><i class="bi bi-eye" aria-hidden="true"></i> Preview resume</a>
+          </div>
+          <div class="admin-stat-grid">
+            <article class="admin-stat-card"><span class="admin-stat-icon teal"><i class="bi bi-kanban-fill" aria-hidden="true"></i></span><div><strong id="overview-project-count">—</strong><span>Projects</span></div></article>
+            <article class="admin-stat-card"><span class="admin-stat-icon violet"><i class="bi bi-stars" aria-hidden="true"></i></span><div><strong id="overview-skill-count">—</strong><span>Skills</span></div></article>
+            <article class="admin-stat-card"><span class="admin-stat-icon amber"><i class="bi bi-award-fill" aria-hidden="true"></i></span><div><strong id="overview-certificate-count">—</strong><span>Certificates</span></div></article>
+            <article class="admin-stat-card"><span class="admin-stat-icon blue"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i></span><div><strong id="overview-education-count">—</strong><span>Education entries</span></div></article>
+          </div>
+        </section>
+
+      <section class="admin-panel" aria-label="Portfolio editor">
+        <form class="admin-form" id="project-form" data-admin-section="projects">
+          <input type="hidden" id="project-index" value="" />
+          <div class="admin-field">
+            <label for="project-title">Project title</label>
+            <input id="project-title" required placeholder="Project name" />
+          </div>
+          <div class="admin-field">
+            <label for="project-description">Description</label>
+            <textarea id="project-description" required placeholder="Short project details"></textarea>
+          </div>
+          <div class="admin-field">
+            <label for="project-image">Image path or URL</label>
+            <input id="project-image" required placeholder="assets/images/project-name.png" />
+          </div>
+          <div class="admin-field">
+            <label for="project-tags">Technologies</label>
+            <input id="project-tags" placeholder="React, Firebase, Dashboard" />
+          </div>
+          <div class="admin-field">
+            <label for="project-demo">Live demo link</label>
+            <input id="project-demo" placeholder="https://example.com/" />
+          </div>
+          <div class="admin-field">
+            <label for="project-github">GitHub link</label>
+            <input id="project-github" placeholder="https://github.com/" />
+          </div>
+          <div class="admin-actions">
+            <button class="btn btn-primary" type="submit">
+              <i class="bi bi-save" aria-hidden="true"></i>
+              Save Project
+            </button>
+            <button class="btn btn-outline" id="clear-form" type="button">
+              <i class="bi bi-plus-lg" aria-hidden="true"></i>
+              New
+            </button>
+          </div>
+          <p class="admin-status" id="admin-status" aria-live="polite"></p>
+        </form>
+
+        <hr />
+
+        <form class="admin-form" id="profile-form" data-admin-section="profile">
+          <div class="admin-field">
+            <label for="profile-image">Profile image path or URL</label>
+            <input id="profile-image" placeholder="assets/images/profile-coding.jpeg" />
+          </div>
+          <div class="admin-actions">
+            <button class="btn btn-primary" type="submit">
+              <i class="bi bi-person-check" aria-hidden="true"></i>
+              Update Profile
+            </button>
+            <button class="btn btn-outline danger" id="reset-profile" type="button">
+              <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+              Reset
+            </button>
+          </div>
+        </form>
+
+        <hr />
+
+        <form class="admin-form" id="education-form" data-admin-section="education">
+          <h2 class="admin-section-title"><i class="bi bi-mortarboard-fill" aria-hidden="true"></i> Education</h2>
+          <input type="hidden" id="education-index" value="" />
+          <div class="admin-field">
+            <label for="education-period">Period</label>
+            <input id="education-period" required placeholder="2024 - 2026" />
+          </div>
+          <div class="admin-field">
+            <label for="education-title">Degree or course</label>
+            <input id="education-title" required placeholder="Master of Computer Applications (MCA)" />
+          </div>
+          <div class="admin-field">
+            <label for="education-details">Institute and result</label>
+            <input id="education-details" required placeholder="University • CGPA: 8.09" />
+          </div>
+          <div class="admin-actions">
+            <button class="btn btn-primary" type="submit"><i class="bi bi-save" aria-hidden="true"></i> Save Education</button>
+            <button class="btn btn-outline" id="clear-education" type="button"><i class="bi bi-plus-lg" aria-hidden="true"></i> New</button>
+          </div>
+          <div class="admin-items" id="admin-education"></div>
+          <p class="admin-status" id="education-status" aria-live="polite"></p>
+        </form>
+
+        <hr />
+
+        <form class="admin-form" id="skill-form" data-admin-section="skills">
+          <h2 class="admin-section-title"><i class="bi bi-stars" aria-hidden="true"></i> Skills</h2>
+          <input type="hidden" id="skill-index" value="" />
+          <div class="admin-field">
+            <label for="skill-name">Skill name</label>
+            <input id="skill-name" required placeholder="React" />
+          </div>
+          <div class="admin-field">
+            <label for="skill-level">Skill level (0-100)</label>
+            <input id="skill-level" type="number" min="0" max="100" value="75" required />
+          </div>
+          <div class="admin-field">
+            <label for="skill-icon">Bootstrap icon class</label>
+            <input id="skill-icon" placeholder="bi-atom" />
+          </div>
+          <div class="admin-actions">
+            <button class="btn btn-primary" type="submit"><i class="bi bi-save" aria-hidden="true"></i> Save Skill</button>
+            <button class="btn btn-outline" id="clear-skill" type="button"><i class="bi bi-plus-lg" aria-hidden="true"></i> New</button>
+          </div>
+          <div class="admin-items" id="admin-skills"></div>
+          <p class="admin-status" id="skill-status" aria-live="polite"></p>
+        </form>
+
+        <hr />
+
+        <form class="admin-form" id="certificate-form" data-admin-section="certificates">
+          <h2 class="admin-section-title"><i class="bi bi-award-fill" aria-hidden="true"></i> Certificates</h2>
+          <input type="hidden" id="certificate-index" value="" />
+          <div class="admin-field">
+            <label for="certificate-image">Certificate image URL or path</label>
+            <input id="certificate-image" required placeholder="https://.../certificate.png" />
+          </div>
+          <div class="admin-field">
+            <label for="certificate-issuer">Issued by</label>
+            <input id="certificate-issuer" required placeholder="AWS / Forage" />
+          </div>
+          <div class="admin-field">
+            <label for="certificate-name">Certificate name</label>
+            <input id="certificate-name" required placeholder="Solutions Architecture Job Simulation" />
+          </div>
+          <div class="admin-field">
+            <label for="certificate-description">Description</label>
+            <textarea id="certificate-description" required placeholder="What this certificate covers"></textarea>
+          </div>
+          <div class="admin-field">
+            <label for="certificate-cost">Cost</label>
+            <input id="certificate-cost" placeholder="Free or ₹1,999" />
+          </div>
+          <div class="admin-field">
+            <label for="certificate-year">Passing year</label>
+            <input id="certificate-year" required placeholder="2025" />
+          </div>
+          <div class="admin-field">
+            <label for="certificate-pdf">Certificate PDF URL or path (optional)</label>
+            <input id="certificate-pdf" placeholder="assets/certificates/certificate.pdf" />
+          </div>
+          <div class="admin-field">
+            <label for="certificate-issued-on">Issue date (optional)</label>
+            <input id="certificate-issued-on" placeholder="May 21, 2025" />
+          </div>
+          <div class="admin-field">
+            <label for="certificate-valid-until">Valid until (optional)</label>
+            <input id="certificate-valid-until" placeholder="No expiry mentioned" />
+          </div>
+          <div class="admin-actions">
+            <button class="btn btn-primary" type="submit"><i class="bi bi-save" aria-hidden="true"></i> Save Certificate</button>
+            <button class="btn btn-outline" id="clear-certificate" type="button"><i class="bi bi-plus-lg" aria-hidden="true"></i> New</button>
+          </div>
+          <div class="admin-items" id="admin-certificates"></div>
+          <p class="admin-status" id="certificate-status" aria-live="polite"></p>
+        </form>
+
+        <hr />
+
+        <section class="admin-form" data-admin-section="security">
+          <h2 class="admin-section-title"><i class="bi bi-shield-lock-fill" aria-hidden="true"></i> GitHub access</h2>
+          <p>Portfolio edits are committed to the repository and published by the GitHub Pages workflow. The token is used only in this browser tab; log out to remove it.</p>
+          <p>Create a fine-grained token limited to <strong>syedtarif-1/syedtarif-1.github.io</strong> with <strong>Contents: Read and write</strong> permission.</p>
+          <a class="btn btn-outline" href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener noreferrer">Create a fine-grained token <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i></a>
+        </section>
+      </section>
+
+      <section class="admin-list" data-admin-section="projects" aria-label="Projects list">
+        <div class="admin-list-header">
+          <h2>Projects</h2>
+          <div class="admin-card-actions">
+            <button class="btn btn-outline" id="export-projects" type="button">
+              <i class="bi bi-download" aria-hidden="true"></i>
+              Export JSON
+            </button>
+            <button class="btn btn-outline danger" id="reset-projects" type="button">
+              <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i>
+              Reset Projects
+            </button>
+          </div>
+        </div>
+        <div class="admin-projects" id="admin-projects"></div>
+      </section>
+      </div>
+    </main>
+
+    <script src="/js/profile-data.js"></script>
+    <script src="/js/projects-data.js"></script>
+    <script src="/js/admin.js"></script>
+  </body>
+</html>

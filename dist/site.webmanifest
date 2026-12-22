@@ -1,0 +1,22 @@
+{
+  "name": "Nadim Ahamad | Software Engineer Portfolio",
+  "short_name": "Nadim Ahamad",
+  "description": "Official portfolio of Nadim Ahamad (nadimahamad) — Software Engineer, Full Stack Developer and Flutter Developer from Lucknow, Uttar Pradesh.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#101b32",
+  "theme_color": "#101b32",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/images/profile-coding.jpeg",
+      "sizes": "192x192 512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
