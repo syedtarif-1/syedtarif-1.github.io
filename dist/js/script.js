@@ -246,28 +246,109 @@
     return true;
   }
 
-  function setupContactForm() {
-    if (!contactForm) return;
-    const fields = Array.from(contactForm.querySelectorAll("input:not([name='website']), textarea"));
-    fields.forEach((field) => { field.addEventListener("blur", () => validateField(field)); field.addEventListener("input", () => { if (field.getAttribute("aria-invalid") === "true") validateField(field); }); });
-    contactForm.addEventListener("submit", (event) => {
-      event.preventDefault();
-      if (contactForm.elements.website?.value) { formStatus.textContent = "Unable to prepare this message."; formStatus.classList.add("error"); return; }
-      const valid = fields.map(validateField).every(Boolean);
-      if (!valid) { formStatus.textContent = "Please fix the highlighted fields before continuing."; formStatus.classList.add("error"); fields.find((field) => field.getAttribute("aria-invalid") === "true")?.focus(); return; }
-      const values = Object.fromEntries(new FormData(contactForm).entries());
-      const recipient = contactForm.dataset.recipient || "nadimali204@gmail.com";
-      const subject = encodeURIComponent(values.subject);
-      const body = encodeURIComponent(`Name: ${values.fullName}\nEmail: ${values.email}\n\n${values.message}`);
-      contactSubmit.disabled = true;
-      contactSubmit.setAttribute("aria-disabled", "true");
-      contactSubmit.textContent = "Opening email draft…";
-      formStatus.classList.remove("error");
-      formStatus.textContent = "Opening your email app. If it does not open, email nadimali204@gmail.com directly.";
-      window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
-      window.setTimeout(() => { contactSubmit.disabled = false; contactSubmit.removeAttribute("aria-disabled"); contactSubmit.innerHTML = 'Open email draft <i class="bi bi-arrow-up-right" aria-hidden="true"></i>'; }, 1200);
+  
+function setupContactForm() {
+  if (!contactForm || !contactSubmit || !formStatus) return;
+
+  const fields = [
+    contactForm.querySelector('[name="fullName"]'),
+    contactForm.querySelector('[name="email"]'),
+    contactForm.querySelector('[name="visitor_subject"]'),
+    contactForm.querySelector('[name="message"]')
+  ].filter(Boolean);
+
+  fields.forEach((field) => {
+    field.addEventListener("blur", () => validateField(field));
+
+    field.addEventListener("input", () => {
+      if (field.getAttribute("aria-invalid") === "true") {
+        validateField(field);
+      }
     });
-  }
+  });
+
+  contactForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    if (contactForm.elements.website?.value) {
+      formStatus.textContent = "Unable to send this message.";
+      formStatus.classList.add("error");
+      return;
+    }
+
+    const valid = fields.map(validateField).every(Boolean);
+
+    if (!valid) {
+      formStatus.textContent =
+        "Please fix the highlighted fields before sending.";
+      formStatus.classList.add("error");
+
+      fields.find(
+        field => field.getAttribute("aria-invalid") === "true"
+      )?.focus();
+
+      return;
+    }
+
+    contactSubmit.disabled = true;
+    contactSubmit.textContent = "Sending...";
+    formStatus.textContent = "";
+    formStatus.classList.remove("error");
+
+    try {
+      const formData = new FormData(contactForm);
+
+      const visitorSubject = String(
+        formData.get("visitor_subject") || ""
+      ).trim();
+
+      formData.set(
+        "subject",
+        `Portfolio Contact: ${visitorSubject}`
+      );
+
+      const response = await fetch(
+        "https://api.web3forms.com/submit",
+        {
+          method: "POST",
+          body: formData
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.message || "Message sending failed."
+        );
+      }
+
+      formStatus.textContent =
+        "Thank you! Your message has been sent successfully.";
+
+      contactForm.reset();
+
+      fields.forEach(field => {
+        setFieldError(field, "");
+      });
+
+    } catch (error) {
+      console.error("Web3Forms Error:", error);
+
+      formStatus.textContent =
+        "Message could not be sent. Please try again.";
+
+      formStatus.classList.add("error");
+
+    } finally {
+      contactSubmit.disabled = false;
+
+      contactSubmit.innerHTML =
+        'Send Message <i class="bi bi-arrow-up-right" aria-hidden="true"></i>';
+    }
+  });
+}
+
 
   if (year) year.textContent = String(new Date().getFullYear());
   setupNavigation();
